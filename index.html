@@ -132,6 +132,7 @@ button:focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}
 
 /* Narrow wall (< 700 canvas px) */
 .compact .weather,.compact .bell{display:none}
+.tight .weather{display:none}
 .compact .title{max-width:58%}
 .compact .title h1{font-size:27px}
 .compact .player{width:auto;padding:6px}
@@ -305,6 +306,7 @@ function layout() {
   const wall = $('wall');
   Object.assign(wall.style, { left:x0+'px', top:y0+'px', width:box.w+'px', height:box.h+'px' });
   wall.classList.toggle('compact', box.w < 700);
+  wall.classList.toggle('tight', box.w >= 700 && box.w < 900); // keep the toggle clear of the weather block
   // spines that fit in the visible ledge
   const lx0 = Math.max(LEDGE.x0, visL), lx1 = Math.min(LEDGE.x1, visR);
   visibleSpines = [];
